@@ -22,5 +22,6 @@
       "inputs": ["codegen.yml", "src/**/*.{gql,graphql}"],
       "outputs": ["src/generated/**"]
     }
-  }
+  },
+  "concurrency": "15"
 }

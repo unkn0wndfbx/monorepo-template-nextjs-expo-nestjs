@@ -1,8 +1,20 @@
 @theme {
   --color-white: var(--white);
   --color-black: var(--black);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-background-element: var(--background-element);
+  --color-background-selected: var(--background-selected);
+  --color-muted: var(--text-secondary);
+  --color-link: var(--link);
+  --color-splash: var(--splash);
+  --color-expo-start: var(--expo-start);
+  --color-expo-end: var(--expo-end);
 
   --font-sans: var(--font-inter), sans-serif;
+
+  --width-content: 800px;
+  --spacing-bottom-tab: 80px;
 }
 
 @variant child (& > *);
@@ -17,6 +29,14 @@
   -o-user-drag: none;
 }
 
+@utility max-w-content {
+  max-width: var(--width-content);
+}
+
+@utility pb-tab-content {
+  padding-bottom: calc(var(--spacing-bottom-tab) + 12px);
+}
+
 :root {
   --black: #000000;
   --white: #ffffff;
@@ -24,14 +44,30 @@
 
   --background: var(--white);
   --foreground: #171717;
+  --background-element: #f0f0f3;
+  --background-selected: #e0e1e6;
+  --text-secondary: #60646c;
+  --link: #3c87f7;
+  --splash: #208aef;
+  --expo-start: #3c9ffe;
+  --expo-end: #0274df;
 
   color-scheme: light;
+}
+
+@media ios {
+  :root {
+    --spacing-bottom-tab: 50px;
+  }
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
     --background: #0a0a0a;
     --foreground: #ededed;
+    --background-element: #212225;
+    --background-selected: #2e3135;
+    --text-secondary: #b0b4ba;
     color-scheme: dark;
   }
 

@@ -1,159 +1,188 @@
-# Turborepo starter
+# monorepo-template-nextjs-expo-nestjs
 
-This Turborepo starter is maintained by the Turborepo core team.
+A production-oriented monorepo template for full-stack TypeScript apps: **Next.js** (web), **Expo** (mobile), and **NestJS** (API), orchestrated with **Turborepo** and **pnpm workspaces**.
 
-## Using this example
+Use it as a starting point for products that need a shared backend, a web app, and a native mobile app in one repository.
 
-Run the following command:
+## Stack
 
-```sh
-npx create-turbo@latest
-```
+| Layer | Tech |
+| --- | --- |
+| Monorepo | [Turborepo](https://turbo.build), [pnpm](https://pnpm.io) workspaces |
+| Web | [Next.js](https://nextjs.org) 16, React 19, [Tailwind CSS](https://tailwindcss.com) v4 |
+| Mobile | [Expo](https://expo.dev) 54, [Expo Router](https://docs.expo.dev/router/introduction/), [NativeWind](https://www.nativewind.dev) v5 |
+| API | [NestJS](https://nestjs.com) 11, [GraphQL](https://graphql.org) (Apollo), [Mongoose](https://mongoosejs.com) |
+| Shared | TypeScript, Zod, ESLint, Prettier, Husky |
 
-## What's inside?
+## What's inside
 
-This Turborepo includes the following packages/apps:
+### Apps
 
-### Apps and Packages
+| App | Path | Description | Default URL |
+| --- | --- | --- | --- |
+| `web` | `apps/web` | Next.js App Router app with shared UI and styles | http://localhost:3000 |
+| `mobile` | `apps/mobile` | Expo Router app (iOS, Android, web) | Expo dev server |
+| `api` | `apps/api` | NestJS GraphQL API with MongoDB | http://localhost:3001 |
 
-- `docs`: a [Next.js](https://nextjs.org/) app
-- `web`: another [Next.js](https://nextjs.org/) app
-- `@repo/ui`: a stub React component library shared by both `web` and `docs` applications
-- `@repo/eslint-config`: `eslint` configurations (includes `eslint-config-next` and `eslint-config-prettier`)
-- `@repo/typescript-config`: `tsconfig.json`s used throughout the monorepo
+GraphQL Playground (development): http://localhost:3001/graphql
 
-Each package/app is 100% [TypeScript](https://www.typescriptlang.org/).
+### Packages
 
-### Utilities
+| Package | Purpose |
+| --- | --- |
+| `@repo/ui` | Shared React components (used by web) |
+| `@repo/styles` | Shared design tokens and Tailwind entry CSS |
+| `@repo/graphql` | GraphQL documents and generated types/hooks |
+| `@repo/business` | Client-side domain logic (Apollo Client) |
+| `@repo/hooks` | Shared React hooks |
+| `@repo/validations` | Zod schemas shared across apps |
+| `@repo/types` | Shared TypeScript types |
+| `@repo/constants` | Shared constants |
+| `@repo/utils` | Shared utilities (e.g. `cn` helper) |
+| `@repo/eslint-config` | Shared ESLint configs |
+| `@repo/typescript-config` | Shared `tsconfig` bases |
 
-This Turborepo has some additional tools already setup for you:
+## Prerequisites
 
-- [TypeScript](https://www.typescriptlang.org/) for static type checking
-- [ESLint](https://eslint.org/) for code linting
-- [Prettier](https://prettier.io) for code formatting
+- **Node.js** `>= 18`
+- **pnpm** `9` (see `packageManager` in root `package.json`)
+- **MongoDB** running locally or a remote URI for the API
+- **Mobile** (optional): [Expo CLI](https://docs.expo.dev/get-started/installation/), Xcode and/or Android Studio for simulators
 
-### Build
+## Getting started
 
-To build all apps and packages, run the following command:
+### 1. Create your repo from this template
 
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed (recommended):
-
-```sh
-cd my-turborepo
-turbo build
-```
-
-Without global `turbo`, use your package manager:
-
-```sh
-cd my-turborepo
-npx turbo build
-pnpm dlx turbo build
-pnpm exec turbo build
-```
-
-You can build a specific package by using a [filter](https://turborepo.dev/docs/crafting-your-repository/running-tasks#using-filters):
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed:
-
-```sh
-turbo build --filter=docs
-```
-
-Without global `turbo`:
+On GitHub, click **Use this template** to create a new repository, then clone it:
 
 ```sh
-npx turbo build --filter=docs
-pnpm exec turbo build --filter=docs
-pnpm exec turbo build --filter=docs
+git clone https://github.com/<your-org>/<your-repo>.git
+cd <your-repo>
 ```
 
-### Develop
+Or clone this repository directly and rename the remote as needed.
 
-To develop all apps and packages, run the following command:
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed (recommended):
+### 2. Install dependencies
 
 ```sh
-cd my-turborepo
-turbo dev
+pnpm install
 ```
 
-Without global `turbo`, use your package manager:
+### 3. Configure the API
+
+Copy the example env file and adjust values for your environment:
 
 ```sh
-cd my-turborepo
-npx turbo dev
-pnpm exec turbo dev
-pnpm exec turbo dev
+cp apps/api/.env.example apps/api/.env
 ```
 
-You can develop a specific package by using a [filter](https://turborepo.dev/docs/crafting-your-repository/running-tasks#using-filters):
+| Variable | Description |
+| --- | --- |
+| `NODE_ENV` | `development` or `production` |
+| `MONGODB_URI` | MongoDB connection string |
+| `PORT` | API port (default `3001`) |
+| `FRONTEND_URLS` | Comma-separated allowed CORS origins (e.g. `http://localhost:3000`) |
 
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed:
+### 4. Generate GraphQL types (when you change operations)
 
 ```sh
-turbo dev --filter=web
+pnpm codegen
 ```
 
-Without global `turbo`:
+### 5. Run development servers
+
+All apps (Turborepo TUI):
 
 ```sh
-npx turbo dev --filter=web
-pnpm exec turbo dev --filter=web
-pnpm exec turbo dev --filter=web
+pnpm dev
 ```
 
-### Remote Caching
-
-> [!TIP]
-> Vercel Remote Cache is free for all plans. Get started today at [vercel.com](https://vercel.com/signup?utm_source=remote-cache-sdk&utm_campaign=free_remote_cache).
-
-Turborepo can use a technique known as [Remote Caching](https://turborepo.dev/docs/core-concepts/remote-caching) to share cache artifacts across machines, enabling you to share build caches with your team and CI/CD pipelines.
-
-By default, Turborepo will cache locally. To enable Remote Caching you will need an account with Vercel. If you don't have an account you can [create one](https://vercel.com/signup?utm_source=turborepo-examples), then enter the following commands:
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed (recommended):
+Individual apps:
 
 ```sh
-cd my-turborepo
-turbo login
+pnpm dev:web      # Next.js on :3000
+pnpm dev:api      # NestJS on :3001
+pnpm dev:mobile   # Expo dev server
 ```
 
-Without global `turbo`, use your package manager:
+Mobile platform shortcuts (from `apps/mobile`):
 
 ```sh
-cd my-turborepo
-npx turbo login
-pnpm exec turbo login
-pnpm exec turbo login
+pnpm --filter mobile ios
+pnpm --filter mobile android
+pnpm --filter mobile web
 ```
 
-This will authenticate the Turborepo CLI with your [Vercel account](https://vercel.com/docs/concepts/personal-accounts/overview).
+## Scripts
 
-Next, you can link your Turborepo to your Remote Cache by running the following command from the root of your Turborepo:
+Root commands (run from the repository root):
 
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed:
+| Script | Description |
+| --- | --- |
+| `pnpm dev` | Start all `dev` tasks via Turborepo |
+| `pnpm dev:web` | Start only the web app |
+| `pnpm dev:mobile` | Start only the mobile app |
+| `pnpm dev:api` | Start only the API |
+| `pnpm build` | Build all apps and packages |
+| `pnpm lint` | Lint the monorepo |
+| `pnpm lint:fix` | Lint with auto-fix |
+| `pnpm check-types` | Type-check across the workspace |
+| `pnpm format` | Format with Prettier |
+| `pnpm codegen` | Run GraphQL codegen in `@repo/graphql` |
+| `pnpm clean:node-modules` | Remove all `node_modules` folders |
+
+Pre-commit hooks (Husky) run `pnpm lint` and `pnpm check-types`.
+
+## Project structure
+
+```
+.
+├── apps/
+│   ├── api/          # NestJS + GraphQL + MongoDB
+│   ├── mobile/       # Expo + Expo Router + NativeWind
+│   └── web/          # Next.js App Router
+├── packages/
+│   ├── business/
+│   ├── constants/
+│   ├── eslint-config/
+│   ├── graphql/
+│   ├── hooks/
+│   ├── styles/
+│   ├── types/
+│   ├── typescript-config/
+│   ├── ui/
+│   ├── utils/
+│   └── validations/
+├── scripts/
+├── turbo.json
+└── pnpm-workspace.yaml
+```
+
+## Customizing the template
+
+After forking or using this template:
+
+1. **Rename** the root `name` in `package.json` and update `apps/api/.env` (`MONGODB_URI` database name).
+2. **Wire clients to the API** — point web/mobile Apollo (or fetch) clients at `http://localhost:3001/graphql` in development.
+3. **Extend GraphQL** — add `.gql` files under `packages/graphql`, run `pnpm codegen`, and consume hooks from `@repo/graphql` / `@repo/business`.
+4. **Share UI** — add components to `@repo/ui` and styles to `@repo/styles`; web already consumes both; mobile uses `@repo/styles` today.
+5. **Mobile builds** — configure [EAS Build](https://docs.expo.dev/build/introduction/) in `apps/mobile` when you are ready for store builds (`build:ios:*` / `build:android:*` scripts are already scaffolded).
+
+## Turborepo
+
+Tasks are defined in `turbo.json`. Filter a single package:
 
 ```sh
-turbo link
+pnpm turbo build --filter=web
+pnpm turbo dev --filter=api
 ```
 
-Without global `turbo`:
+Remote caching with Vercel is optional — see [Turborepo remote caching](https://turbo.build/docs/core-concepts/remote-caching).
 
-```sh
-npx turbo link
-pnpm exec turbo link
-pnpm exec turbo link
-```
+## Contributing
 
-## Useful Links
+Issues and pull requests are welcome. For your own fork, adapt this section to your workflow.
 
-Learn more about the power of Turborepo:
+## License
 
-- [Tasks](https://turborepo.dev/docs/crafting-your-repository/running-tasks)
-- [Caching](https://turborepo.dev/docs/crafting-your-repository/caching)
-- [Remote Caching](https://turborepo.dev/docs/core-concepts/remote-caching)
-- [Filtering](https://turborepo.dev/docs/crafting-your-repository/running-tasks#using-filters)
-- [Configuration Options](https://turborepo.dev/docs/reference/configuration)
-- [CLI Usage](https://turborepo.dev/docs/reference/command-line-reference)
+Add a `LICENSE` file before publishing if you want to specify terms (e.g. MIT). Until then, all rights are reserved by the repository owner.
