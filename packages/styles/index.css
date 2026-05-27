@@ -1,0 +1,79 @@
+@theme {
+  --color-white: var(--white);
+  --color-black: var(--black);
+
+  --font-sans: var(--font-inter), sans-serif;
+}
+
+@variant child (& > *);
+@variant child-hover (& > *:hover);
+
+@utility drag-none {
+  user-select: none;
+  user-drag: none;
+  -webkit-user-drag: none;
+  -khtml-user-drag: none;
+  -moz-user-drag: none;
+  -o-user-drag: none;
+}
+
+:root {
+  --black: #000000;
+  --white: #ffffff;
+  --font-inter: "Inter", sans-serif;
+
+  --background: var(--white);
+  --foreground: #171717;
+
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+    color-scheme: dark;
+  }
+
+  html {
+    color-scheme: dark;
+  }
+
+  .imgLight {
+    display: none;
+  }
+
+  .imgDark {
+    display: unset;
+  }
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+    scroll-behavior: smooth;
+  }
+
+  html,
+  body {
+    max-width: 100vw;
+    overflow-x: hidden;
+  }
+
+  body {
+    color: var(--foreground);
+    background: var(--background);
+    font-family: var(--font-inter);
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+}
+
+.imgDark {
+  display: none;
+}

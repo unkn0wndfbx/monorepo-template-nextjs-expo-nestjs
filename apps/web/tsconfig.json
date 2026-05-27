@@ -6,7 +6,12 @@
         "name": "next"
       }
     ],
-    "strictNullChecks": true
+    "strictNullChecks": true,
+    "paths": {
+      "@web/*": ["./src/*"],
+      "@repo/ui/*": ["../../packages/ui/src/*"],
+      "@repo/business/*": ["../../packages/business/src/*"]
+    }
   },
   "include": [
     "**/*.ts",
@@ -15,5 +20,6 @@
     "next.config.js",
     ".next/types/**/*.ts"
   ],
+
   "exclude": ["node_modules"]
 }

@@ -1,0 +1,20 @@
+overwrite: true
+schema: 'http://localhost:3001/graphql'
+documents:
+  - 'src/**/*.{gql,graphql}'
+  - '!node_modules/**/*'
+generates:
+  src/generated/schema.ts:
+    plugins:
+      - 'typescript'
+      - 'typescript-operations'
+      - 'typescript-react-apollo'
+    config:
+      nonOptionalTypename: false
+      skipTypename: true
+      preResolveTypes: true
+      withHooks: true
+      withComponent: false
+      withHOC: false
+      scalars:
+        DateTime: string

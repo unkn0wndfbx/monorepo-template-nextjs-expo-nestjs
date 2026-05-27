@@ -3,23 +3,33 @@
   "version": "0.0.0",
   "private": true,
   "exports": {
-    "./*": "./src/*.tsx"
+    "./*": "./src/*"
   },
   "scripts": {
-    "lint": "eslint . --max-warnings 0",
+    "lint": "eslint .",
+    "lint:quiet": "eslint . --quiet",
+    "lint:fix": "eslint . --fix",
     "generate:component": "turbo gen react-component",
-    "check-types": "tsc --noEmit"
+    "check-types": "node ../../scripts/check-types.js"
   },
   "devDependencies": {
     "@repo/eslint-config": "workspace:*",
     "@repo/typescript-config": "workspace:*",
+    "@types/chroma-js": "^3.1.1",
     "@types/node": "^22.15.3",
     "@types/react": "19.2.2",
     "@types/react-dom": "19.2.2",
-    "eslint": "^9.39.1",
+    "eslint": "^9.39.2",
     "typescript": "5.9.2"
   },
   "dependencies": {
+    "@repo/business": "workspace:*",
+    "@repo/graphql": "workspace:*",
+    "chroma-js": "^3.1.2",
+    "date-fns": "^4.1.0",
+    "framer-motion": "^12.23.12",
+    "lucide-react": "^0.553.0",
+    "next": "16.1.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0"
   }

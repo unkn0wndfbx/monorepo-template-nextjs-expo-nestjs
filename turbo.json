@@ -16,6 +16,11 @@
     "dev": {
       "cache": false,
       "persistent": true
+    },
+    "codegen": {
+      "cache": false,
+      "inputs": ["codegen.yml", "src/**/*.{gql,graphql}"],
+      "outputs": ["src/generated/**"]
     }
   }
 }

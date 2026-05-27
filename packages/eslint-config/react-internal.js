@@ -1,9 +1,10 @@
 import js from "@eslint/js";
 import eslintConfigPrettier from "eslint-config-prettier";
-import tseslint from "typescript-eslint";
-import pluginReactHooks from "eslint-plugin-react-hooks";
 import pluginReact from "eslint-plugin-react";
+import reactCompilerPlugin from "eslint-plugin-react-compiler";
+import pluginReactHooks from "eslint-plugin-react-hooks";
 import globals from "globals";
+import tseslint from "typescript-eslint";
 import { config as baseConfig } from "./base.js";
 
 /**
@@ -28,6 +29,7 @@ export const config = [
   {
     plugins: {
       "react-hooks": pluginReactHooks,
+      "react-compiler": reactCompilerPlugin,
     },
     settings: { react: { version: "detect" } },
     rules: {
