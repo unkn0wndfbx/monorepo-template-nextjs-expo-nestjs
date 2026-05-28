@@ -3,8 +3,10 @@
 @import "tailwindcss/utilities.css";
 
 @source "./app";
+@source "./atoms";
 @source "./components";
 @source "./tw";
+@source "../../packages/ui/src/native";
 
 @import "@repo/styles";
 

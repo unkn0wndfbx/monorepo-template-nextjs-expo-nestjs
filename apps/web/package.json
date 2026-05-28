@@ -13,6 +13,7 @@
   "dependencies": {
     "@repo/styles": "workspace:*",
     "@repo/ui": "workspace:*",
+    "@repo/types": "workspace:*",
     "@tailwindcss/postcss": "^4.3.0",
     "next": "16.2.0",
     "postcss": "^8.5.15",

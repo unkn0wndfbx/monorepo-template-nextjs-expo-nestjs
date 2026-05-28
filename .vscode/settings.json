@@ -103,7 +103,22 @@
     "source.removeUnusedImports": "explicit"
   },
 
+  "tailwindCSS.includeLanguages": {
+    "typescript": "javascript",
+    "typescriptreact": "javascript"
+  },
+  "tailwindCSS.classAttributes": [
+    "class",
+    "className",
+    "headerClassName",
+    "contentContainerClassName",
+    "columnWrapperClassName",
+    "ListFooterComponentClassName",
+    "ListHeaderComponentClassName"
+  ],
+  "tailwindCSS.emmetCompletions": true,
   "tailwindCSS.experimental.configFile": {
-    "apps/web/app/styles/globals.css": ["apps/web/app/**", "packages/ui/src/**"]
+    "apps/web/app/styles/globals.css": ["apps/web/**", "packages/ui/src/**"],
+    "apps/mobile/global.css": ["apps/mobile/app/**", "apps/mobile/tw/**"]
   }
 }
