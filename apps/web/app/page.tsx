@@ -1,5 +1,5 @@
 import Image, { type ImageProps } from "next/image";
-import { Button } from "@repo/ui/Atoms/Button";
+import { Button } from "@repo/ui/atoms/Button";
 
 type ThemeImageProps = Omit<ImageProps, "src"> & {
   srcLight: string;
